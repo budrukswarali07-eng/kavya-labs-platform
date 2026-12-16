@@ -2,7 +2,7 @@
 
 Public landing page and foundational Next.js architecture for **Kavya Labs** (Bengaluru AI Startup), built as Milestone 1 of a 3-week incremental product build ahead of the investor demo.
 
-- **Live Deployment URL:** `https://your-project.vercel.app` *(update after Vercel deploy)*
+- **Live Deployment URL:** https://kavya-labs-platform.vercel.app
 - **GitHub Repository URL:** `https://github.com/budrukswarali07-eng/kavya-labs-platform`
 
 ## Tech Stack
@@ -12,7 +12,7 @@ Public landing page and foundational Next.js architecture for **Kavya Labs** (Be
 - **Planned Extensions:** NextAuth.js + Google OAuth (Week 2), Admin Dashboard & Analytics (Week 3)
 
 ## Features Implemented (Week 1)
-- **Responsive Navbar (`components/Navbar.jsx`):** Sticky header with mobile menu toggle and Week 2 `Sign In` hook.
+- **Responsive Navbar (`components/Navbar.jsx`):** Sticky header with mobile menu toggle and Week 2 `Sign In` preview state.
 - **Hero & Interactive Sandbox (`components/Hero.jsx`):** Value proposition, key latency/security metrics, and interactive workflow switcher.
 - **Capabilities Grid (`components/Features.jsx`):** 6 core enterprise AI capabilities with clear badges.
 - **Architecture & 3-Week Roadmap (`components/HowItWorks.jsx`):** 3-step onboarding flow and investor demo milestone tracker.

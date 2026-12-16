@@ -43,12 +43,15 @@ export default function Navbar() {
         </div>
 
         <div className="hidden items-center gap-3 md:flex">
-          <a
-            href="#demo-cta"
-            className="rounded-lg border border-slate-700 px-3.5 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:text-white"
+          <button
+            type="button"
+            disabled
+            title="Google OAuth Sign-In launches in Milestone 2"
+            aria-label="Sign In coming in Week 2"
+            className="cursor-not-allowed rounded-lg border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-sm font-medium text-slate-400"
           >
-            Sign In
-          </a>
+            Sign In <span className="ml-1 rounded bg-indigo-500/20 px-1.5 py-0.5 text-[10px] text-indigo-300">Week 2</span>
+          </button>
           <a
             href="#demo-cta"
             className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500"

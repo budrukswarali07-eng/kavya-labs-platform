@@ -34,7 +34,7 @@ export default function Hero() {
   const [activeTab, setActiveTab] = useState(SAMPLE_WORKFLOWS[0]);
 
   return (
-    <section className="relative overflow-hidden border-b border-slate-800/80 pt-16 pb-20 sm:pt-24 sm:pb-28">
+    <section id="hero" className="relative overflow-hidden border-b border-slate-800/80 pt-16 pb-20 sm:pt-24 sm:pb-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl"
