@@ -1,27 +1,38 @@
-# Kavya Labs — Enterprise AI Workflow Platform (Level 01 • Week 1)
+# Kavya Labs — Enterprise AI Workflow Platform (Level 01 • Week 2)
 
-Public landing page and foundational Next.js architecture for **Kavya Labs** (Bengaluru AI Startup), built as Milestone 1 of a 3-week incremental product build ahead of the investor demo.
+Public landing page and Google OAuth authentication system for **Kavya Labs** (Bengaluru AI Startup), built as Milestone 2 of a 3-week incremental product build ahead of the investor demo.
 
 - **Live Deployment URL:** https://kavya-labs-platform.vercel.app
-- **GitHub Repository URL:** `https://github.com/budrukswarali07-eng/kavya-labs-platform`
+- **GitHub Repository URL:** https://github.com/budrukswarali07-eng/kavya-labs-platform
 
 ## Tech Stack
 - **Framework:** Next.js 14 (Pages Router)
+- **Authentication:** NextAuth.js v4 + Google OAuth 2.0 (JWT session strategy)
 - **Styling:** Tailwind CSS 3
 - **Deployment:** Vercel
-- **Planned Extensions:** NextAuth.js + Google OAuth (Week 2), Admin Dashboard & Analytics (Week 3)
 
-## Features Implemented (Week 1)
-- **Responsive Navbar (`components/Navbar.jsx`):** Sticky header with mobile menu toggle and Week 2 `Sign In` preview state.
-- **Hero & Interactive Sandbox (`components/Hero.jsx`):** Value proposition, key latency/security metrics, and interactive workflow switcher.
-- **Capabilities Grid (`components/Features.jsx`):** 6 core enterprise AI capabilities with clear badges.
-- **Architecture & 3-Week Roadmap (`components/HowItWorks.jsx`):** 3-step onboarding flow and investor demo milestone tracker.
-- **Validated Demo Request CTA (`components/DemoCTA.jsx`):** Accessible client-side validation for name and work email edge cases.
-- **Footer (`components/Footer.jsx`):** Bengaluru office details, navigation links, and copyright.
+## Features Implemented
+### Week 1 — Landing Page
+- Responsive Navbar, Hero & CTA (`#hero`), Capabilities Grid (`#features`), 3-Week Architecture (`#how-it-works`), Validated Demo CTA (`#demo-cta`), and Footer (`#footer`).
 
-## Consulting & Scoping Documentation
-- [`docs/BRD_CLARIFICATION_AND_SCOPE.md`](docs/BRD_CLARIFICATION_AND_SCOPE.md) — Three-pass BRD analysis, ambiguities/assumptions, Three-Times Rule milestones, and Out-of-Scope list.
-- [`docs/HANDOFF_WEEK_1.md`](docs/HANDOFF_WEEK_1.md) — Milestone 1 handoff summary, edge cases handled, and reflection.
+### Week 2 — User Authentication
+- **NextAuth API Route (`pages/api/auth/[...nextauth].js`):** Google OAuth provider with JWT callbacks attaching `role` and `provider` metadata.
+- **Custom Sign In Page (`pages/auth/signin.js`):** Responsive Google Sign-In UI with friendly OAuth error handling.
+- **Protected Workspace (`pages/dashboard.js`):** Server-side session check via `getServerSession`, redirecting unauthenticated visitors to `/auth/signin`.
+- **Session-Aware Navbar (`components/Navbar.jsx`):** Live `Sign In with Google`, `Dashboard`, and `Sign Out` controls across desktop and mobile menus.
+
+## Environment Variables Setup
+Copy `.env.example` to `.env.local` for local development and configure the same keys in **Vercel → Project Settings → Environment Variables**:
+
+```bash
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_CLIENT_SECRET=your_google_client_secret
+NEXTAUTH_SECRET=your_generated_secret
+NEXTAUTH_URL=https://kavya-labs-platform.vercel.app
+```
+
+Add this **Authorized Redirect URI** in Google Cloud Console:
+`https://kavya-labs-platform.vercel.app/api/auth/callback/google`
 
 ## Local Setup
 ```bash
